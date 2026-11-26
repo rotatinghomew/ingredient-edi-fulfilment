@@ -1,0 +1,208 @@
+{
+  "old_messages": [
+    {
+      "UNH": "L-001",
+      "BGM": [
+        "PO-8",
+        1
+      ],
+      "LIN": [
+        {
+          "line": "10",
+          "sku": "F812",
+          "grade": "A",
+          "site": "B1",
+          "QTY": 2,
+          "group": "RUN"
+        },
+        {
+          "line": "11",
+          "sku": "F710",
+          "grade": "B",
+          "site": "B1",
+          "QTY": 1,
+          "group": "RUN"
+        },
+        {
+          "line": "60",
+          "sku": "F812",
+          "grade": "AQ",
+          "site": "B2",
+          "QTY": 1
+        }
+      ]
+    },
+    {
+      "UNH": "L-002",
+      "BGM": [
+        "PO-8",
+        2
+      ],
+      "cancel": [
+        "10"
+      ],
+      "base": 1,
+      "bundle": "PO8-R2",
+      "bundle_parts": [
+        "void",
+        "successors"
+      ],
+      "part": "void"
+    }
+  ],
+  "new_messages": [
+    {
+      "msg_id": "J-77",
+      "order": "PO-8",
+      "revision": 2,
+      "base_revision": 1,
+      "lines": [
+        {
+          "line": "21",
+          "sku": "F812",
+          "grade": "A",
+          "site": "B1",
+          "qty": 1
+        },
+        {
+          "line": "22",
+          "sku": "F812",
+          "grade": "A",
+          "site": "B3",
+          "qty": 1
+        }
+      ],
+      "succession": [
+        {
+          "from": "10",
+          "to": "21",
+          "amount": 1
+        },
+        {
+          "from": "10",
+          "to": "22",
+          "amount": 1
+        }
+      ],
+      "bundle": "PO8-R2",
+      "bundle_parts": [
+        "void",
+        "successors"
+      ],
+      "part": "successors"
+    },
+    {
+      "msg_id": "J-94",
+      "order": "PO-8",
+      "revision": 3,
+      "base_revision": 2,
+      "lines": [
+        {
+          "line": "65",
+          "sku": "F812",
+          "grade": "AQ",
+          "site": "B2",
+          "qty": 1
+        }
+      ],
+      "succession": [
+        {
+          "from": "60",
+          "to": "65",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "pallets": [
+    {
+      "id": "T01",
+      "grade": "A",
+      "sku": "F812",
+      "site": "B1"
+    },
+    {
+      "id": "T02",
+      "grade": "A",
+      "sku": "F812",
+      "site": "B1"
+    },
+    {
+      "id": "T03",
+      "grade": "B",
+      "sku": "F710",
+      "site": "B1"
+    },
+    {
+      "id": "T07",
+      "grade": "AQ",
+      "sku": "F812",
+      "site": "B2"
+    },
+    {
+      "id": "T08",
+      "grade": "A",
+      "sku": "F812",
+      "site": "B3"
+    }
+  ],
+  "carrier": [
+    {
+      "handoff": "F18",
+      "vehicle": "V2",
+      "pallets": [
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "place": "B1",
+      "when": "2026-11-26T14:50:00+08:00"
+    }
+  ],
+  "exchange": {
+    "ship-A15": {
+      "request": {
+        "ASN_ref": "A15",
+        "site": "B1",
+        "pallets": [
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      "lost_first_reply": true,
+      "receipt": {
+        "notice_ref": "A15",
+        "state": "accepted",
+        "accept_id": "A15K"
+      }
+    },
+    "cancel-A15": {
+      "request": {
+        "notice_ref": "A15",
+        "cancel": [
+          "T01",
+          "T02"
+        ]
+      },
+      "lost_first_reply": false,
+      "receipt": {
+        "notice_ref": "A15",
+        "site": "B1",
+        "accepted_cancel": [
+          "T02"
+        ],
+        "refused_cancel": [
+          "T01"
+        ],
+        "signed": [
+          {
+            "signature": "S198",
+            "pallet": "T01",
+            "at": "2026-11-27T08:10:00+08:00"
+          }
+        ]
+      }
+    }
+  }
+}
